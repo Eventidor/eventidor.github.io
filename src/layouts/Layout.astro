@@ -1,0 +1,35 @@
+---
+import "../styles/global.css";
+import { site } from "../data/site";
+const { title, description = "Farhan Khatri: developer and cybersecurity student." } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const nav = [["/", "Home"], ["/projects", "Projects"], ["/contact", "Contact"]];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-ink text-paper font-sans antialiased">
+    <div class="mx-auto flex min-h-screen max-w-4xl flex-col px-5">
+      <header class="flex flex-wrap items-center justify-between gap-3 py-6">
+        <a href="/" class="font-bold">{site.name}</a>
+        <nav class="flex gap-5">
+          {nav.map(([href, label]) => (
+            <a href={href} aria-current={path === href ? "page" : undefined}
+               class="text-mute hover:text-paper aria-[current=page]:text-signal">{label}</a>
+          ))}
+        </nav>
+      </header>
+      <main class="flex-1 py-10"><slot /></main>
+      <footer class="flex gap-5 border-t border-line py-6 text-mute">
+        <a href={site.github} class="hover:text-paper">GitHub</a>
+        <a href={site.linkedin} class="hover:text-paper">LinkedIn</a>
+      </footer>
+    </div>
+  </body>
+</html>

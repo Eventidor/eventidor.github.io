@@ -1,0 +1,40 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site } from "../data/site";
+const field = "mt-2 w-full rounded-md border border-line bg-panel px-4 py-3";
+---
+<Layout title={`Contact ${site.name}`}>
+  <h1 class="text-5xl font-extrabold tracking-tight sm:text-7xl">Contact me</h1>
+  <p class="mt-4 max-w-prose text-mute">
+    Have a role, project or question? Send a message, or find me on <a class="text-paper underline" href={site.linkedin}>LinkedIn</a>.
+  </p>
+  {site.email && <p class="mt-2"><a class="underline" href={`mailto:${site.email}`}>{site.email}</a></p>}
+
+  <form id="contact" class="mt-10 grid max-w-xl gap-5" method="POST"
+        action={site.formEndpoint || undefined} data-email={site.email} data-endpoint={site.formEndpoint}>
+    <label>Your name<input class={field} name="name" autocomplete="name" required /></label>
+    <label>Your email<input class={field} type="email" name="email" autocomplete="email" required /></label>
+    <label>Message<textarea class={field} name="message" rows="6" required></textarea></label>
+    <button class="justify-self-start rounded-md bg-signal px-5 py-3 font-bold text-ink">Send message</button>
+    <p id="status" role="status"></p>
+  </form>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#contact");
+  form?.addEventListener("submit", (e) => {
+    const { email, endpoint } = form.dataset;
+    if (endpoint) return; // normal POST to the form service
+    e.preventDefault();
+    const status = document.querySelector("#status")!;
+    if (!email) {
+      status.textContent = "This form isn’t connected yet. Please message me on LinkedIn.";
+      return;
+    }
+    const data = new FormData(form);
+    const subject = encodeURIComponent(`Portfolio message from ${data.get("name")}`);
+    const body = encodeURIComponent(`${data.get("message")}\n\nReply to: ${data.get("email")}`);
+    location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    status.textContent = "Your email app should open with the message ready to send.";
+  });
+</script>

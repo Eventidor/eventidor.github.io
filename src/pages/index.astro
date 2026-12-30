@@ -1,0 +1,39 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProjectList from "../components/ProjectList.astro";
+import { site, projects, experience, education } from "../data/site";
+const history = [["Experience", experience], ["Education", education]] as const;
+---
+<Layout title={`${site.name}, developer`}>
+  <section>
+    <h1 class="text-6xl font-extrabold leading-[0.9] tracking-tight sm:text-8xl">{site.name}</h1>
+    <p class="mt-8 max-w-2xl text-2xl">I build mobile apps, web apps and the systems underneath them.</p>
+    <p class="mt-4 max-w-prose text-mute">
+      I’m a second-year cybersecurity student at Sigma University. I’ve interned as a full stack and Next.js developer,
+      won two rounds of the CodeYudh coding competition.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="/projects" class="rounded-md bg-signal px-5 py-3 font-bold text-ink">See my projects</a>
+      <a href="/contact" class="rounded-md border border-line px-5 py-3 font-bold hover:border-paper">Contact me</a>
+    </div>
+  </section>
+
+  <section class="mt-24">
+    <h2 class="mb-6 text-3xl font-bold">Selected work</h2>
+    <ProjectList items={projects.filter((p) => p.featured)} />
+  </section>
+
+  {history.map(([heading, rows]) => (
+    <section class="mt-20">
+      <h2 class="mb-4 text-3xl font-bold">{heading}</h2>
+      <ul>
+        {rows.map((r) => (
+          <li class="flex flex-col justify-between gap-1 border-b border-line py-4 sm:flex-row">
+            <div><p class="font-bold">{r.role}</p><p class="text-mute">{r.org}</p></div>
+            <p class="text-mute">{r.when}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Layout>

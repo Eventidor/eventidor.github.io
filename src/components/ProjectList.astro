@@ -1,0 +1,22 @@
+---
+import type { Project } from "../data/site";
+interface Props { items: Project[] }
+const { items } = Astro.props;
+---
+<ul class="border-t border-line">
+  {items.map((p) => (
+    <li class="grid gap-2 border-b border-line py-6 sm:grid-cols-[1fr_12rem] sm:gap-8">
+      <div>
+        <h3 class="text-2xl font-bold">
+          {p.url ? <a href={p.url} class="underline decoration-signal underline-offset-4">{p.name}</a> : p.name}
+        </h3>
+        <p class="mt-2 max-w-prose text-mute">{p.about}</p>
+        <p class="mt-2 text-sm">{p.stack}</p>
+      </div>
+      <p class="order-first flex items-center gap-2 self-start text-sm sm:order-last sm:justify-self-end">
+        <span class:list={["size-2 rounded-full", p.status === "In development" ? "bg-signal" : "bg-paper"]}></span>
+        <span>{p.status}</span>
+      </p>
+    </li>
+  ))}
+</ul>

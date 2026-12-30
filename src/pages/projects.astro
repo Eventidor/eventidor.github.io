@@ -1,0 +1,10 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProjectList from "../components/ProjectList.astro";
+import { site, projects } from "../data/site";
+---
+<Layout title={`Projects by ${site.name}`}>
+  <h1 class="text-5xl font-extrabold tracking-tight sm:text-7xl">Projects</h1>
+  <p class="mb-10 mt-4 max-w-prose text-mute">Systems programming, mobile, web and a game. Each one shows where it stands.</p>
+  <ProjectList items={projects} />
+</Layout>

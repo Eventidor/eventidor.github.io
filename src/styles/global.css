@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b1033;
+  --color-panel: #151b4a;
+  --color-line: #2e377a;
+  --color-paper: #f3f5ff;
+  --color-mute: #aab2dc;
+  --color-signal: #ff6a2b;
+  --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+:root { color-scheme: dark; }
+:focus-visible { outline: 3px solid var(--color-signal); outline-offset: 3px; }
